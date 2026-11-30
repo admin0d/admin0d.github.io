@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC Business — Владислав</title>
+<meta name="description" content="NFC Business — умные NFC-карточки для бизнеса. Отзывы, сайт, контакты и оплата в одно касание.">
+<style>
+:root{--bg:#080808;--panel:#111;--gold:#d8b56b;--gold2:#f2d58e;--text:#f7f3eb;--muted:#aaa49a;--line:#26221b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% 0,#292117 0,#080808 38%);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:25px 0}.logo{font-weight:900;letter-spacing:2px}.logo b{color:var(--gold)}
+nav a{font-size:14px;color:#aaa;margin-left:24px}
+.hero{min-height:700px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.badge{display:inline-block;padding:9px 14px;border:1px solid #514329;border-radius:100px;color:var(--gold2);font-size:11px;letter-spacing:1.5px}
+h1{font-size:clamp(44px,7vw,78px);line-height:.96;margin:20px 0 22px}h1 span{color:var(--gold)}
+.lead{max-width:620px;color:#bdb8ae;font-size:18px;line-height:1.7}
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:15px 21px;border-radius:12px;background:linear-gradient(135deg,#f0d28b,#a67b33);color:#080808;font-weight:850}.btn.alt{background:transparent;color:#fff;border:1px solid #3c372e}
+.scene{height:400px;display:flex;align-items:center;justify-content:center}.card{width:350px;height:220px;border-radius:21px;background:linear-gradient(135deg,#181818,#060606);border:1px solid #6a5127;box-shadow:0 40px 90px #000,inset 0 0 40px #342713;transform:rotate(-8deg);position:relative;padding:28px}.card:after{content:"";position:absolute;inset:8px;border:1px solid #292929;border-radius:16px}.nfc{position:absolute;right:30px;top:27px;color:var(--gold);font-size:34px}.brand{position:absolute;left:28px;top:29px;font-weight:800;letter-spacing:2px}.bottom{position:absolute;left:28px;bottom:28px}.bottom small{display:block;color:var(--gold);letter-spacing:2px;margin-top:5px}
+section{padding:90px 0;border-top:1px solid #171717}.title{font-size:38px;margin:0 0 13px}.muted{color:var(--muted);line-height:1.75}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:32px}.box{background:linear-gradient(145deg,#131313,#0c0c0c);border:1px solid #242424;border-radius:20px;padding:27px}.icon{font-size:25px;color:var(--gold)}.box h3{margin:14px 0 8px}
+.pricebox{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:17px}.price{border:1px solid #3c3222;background:linear-gradient(145deg,#15130f,#0d0d0d);border-radius:20px;padding:25px}.price strong{display:block;color:var(--gold2);font-size:31px;margin:8px 0}.price span{color:#aaa;font-size:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact-card{background:linear-gradient(145deg,#151515,#0c0c0c);border:1px solid #292929;border-radius:22px;padding:30px}.contact-card a{display:block;margin:10px 0;color:var(--gold2);font-weight:700}
+footer{padding:35px 0;color:#6f6b63;font-size:13px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding:65px 0}.scene{height:320px}.card{width:300px;height:188px}nav a{display:none}.grid,.pricebox,.contact{grid-template-columns:1fr}section{padding:65px 0}}
+
+/* Оптовая таблица тарифов NFC */
+.price-table {
+  margin-top: 30px;
+  display: grid;
+  gap: 12px;
+}
+.price-head, .price-row {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  align-items: center;
+  column-gap: 12px;
+}
+.price-head {
+  padding: 0 22px 8px;
+  color: #aaa49a;
+  font-size: 15px;
+}
+.price-head span:nth-child(2),
+.price-row .unit-price { text-align: center; }
+.price-head span:last-child,
+.price-row strong { text-align: right; }
+.price-row {
+  width: 100%;
+  min-height: 86px;
+  padding: 18px 22px;
+  border: 1.5px solid #b99a5a;
+  border-radius: 22px;
+  background: #1b1a1e;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.price-row:hover {
+  border-color: var(--gold2);
+  transform: translateY(-2px);
+}
+.price-row:focus-visible {
+  outline: 2px solid var(--gold2);
+  outline-offset: 3px;
+}
+.price-row.active {
+  border-color: var(--gold2);
+  background: linear-gradient(135deg, #292319, #1b1a1e);
+  box-shadow: 0 0 0 1px rgba(242,213,142,.25), 0 10px 30px rgba(216,181,107,.13);
+}
+.price-row .quantity {
+  color: var(--text);
+  font-size: clamp(17px, 2.5vw, 25px);
+  font-weight: 750;
+}
+.price-row .unit-price {
+  color: var(--text);
+  font-size: clamp(16px, 2.4vw, 24px);
+  font-weight: 700;
+}
+.price-row strong {
+  color: var(--gold2);
+  font-size: clamp(17px, 2.7vw, 27px);
+  white-space: nowrap;
+}
+.order-btn {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.order-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  filter: grayscale(.4);
+}
+.selected-text {
+  color: var(--gold2);
+  text-align: center;
+  margin-top: 16px;
+  min-height: 1.5em;
+}
+@media (max-width: 600px) {
+  .price-head, .price-row {
+    grid-template-columns: .85fr 1fr 1fr;
+    column-gap: 7px;
+  }
+  .price-head { padding: 0 10px 7px; font-size: 12px; }
+  .price-row { min-height: 72px; padding: 14px 10px; border-radius: 16px; }
+  .price-row .quantity { font-size: 16px; }
+  .price-row .unit-price { font-size: 15px; }
+  .price-row strong { font-size: 16px; }
+  .order-btn { width: 100%; text-align: center; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">NFC <b>BUSINESS</b></div><div><a href="#about">О проекте</a><a href="#prices">Цены</a><a href="#contact">Контакты</a></div></nav>
+
+<main class="hero">
+<div>
+<div class="badge">SMART NFC • ДЛЯ БИЗНЕСА</div>
+<h1>Ваш бизнес.<br><span>Одно касание.</span></h1>
+<p class="lead">Премиальные NFC-карточки, которые помогают клиенту открыть сайт, оставить отзыв, перейти к оплате и найти ваши контакты — без лишних действий.</p>
+<div class="buttons"><a class="btn" href="#prices">Выбрать комплект</a><a class="btn alt" href="https://wa.me/77065093222" target="_blank">Написать в WhatsApp</a></div>
+</div>
+<div class="scene"><div class="card"><div class="brand">NFC BUSINESS</div><div class="nfc">)))</div><div class="bottom">VLADISLAV<small>TAP TO CONNECT</small></div></div></div>
+</main>
+
+<section id="about"><h2 class="title">Обо мне</h2><p class="muted">Меня зовут <b style="color:#f2d58e">Владислав</b>. Я развиваю NFC Business — проект с современными NFC-карточками для предпринимателей и компаний. Моя задача — сделать цифровую визитку доступной, стильной и действительно полезной для бизнеса.</p></section>
+
+<section><h2 class="title">Что умеет NFC-карточка</h2><div class="grid">
+<div class="box"><div class="icon">★</div><h3>Отзывы</h3><p class="muted">Клиент быстро переходит на страницу отзывов вашей компании.</p></div>
+<div class="box"><div class="icon">⌁</div><h3>Сайт и соцсети</h3><p class="muted">Открытие сайта, Instagram, Telegram и других нужных страниц.</p></div>
+<div class="box"><div class="icon">₸</div><h3>Оплата</h3><p class="muted">Переход к нужной странице или сервису оплаты.</p></div>
+</div></section>
+
+<section id="prices">
+<h2 class="title">Оптовые цены</h2>
+<p class="muted">Выберите количество NFC-карточек — стоимость заказа и цена одной карточки указаны ниже.</p>
+
+<div class="price-table" role="group" aria-label="Выбор оптового комплекта NFC-карточек">
+  <div class="price-head" aria-hidden="true">
+    <span>Партия</span><span>За 1 карту</span><span>Итого</span>
+  </div>
+
+  <button class="price-row" type="button" data-package="3 карты" data-unit="5000" data-total="15000">
+    <span class="quantity">3 карты</span><span class="unit-price">5 000 ₸</span><strong>15 000 ₸</strong>
+  </button>
+  <button class="price-row" type="button" data-package="5 карт" data-unit="4500" data-total="22500">
+    <span class="quantity">5 карт</span><span class="unit-price">4 500 ₸</span><strong>22 500 ₸</strong>
+  </button>
+  <button class="price-row" type="button" data-package="7 карт" data-unit="4000" data-total="28000">
+    <span class="quantity">7 карт</span><span class="unit-price">4 000 ₸</span><strong>28 000 ₸</strong>
+  </button>
+  <button class="price-row" type="button" data-package="10 карт" data-unit="3500" data-total="35000">
+    <span class="quantity">10 карт</span><span class="unit-price">3 500 ₸</span><strong>35 000 ₸</strong>
+  </button>
+  <button class="price-row" type="button" data-package="20 карт" data-unit="3000" data-total="60000">
+    <span class="quantity">20 карт</span><span class="unit-price">3 000 ₸</span><strong>60 000 ₸</strong>
+  </button>
+  <button class="price-row" type="button" data-package="50 карт" data-unit="2800" data-total="140000">
+    <span class="quantity">50 карт</span><span class="unit-price">2 800 ₸</span><strong>140 000 ₸</strong>
+  </button>
+  <button class="price-row" type="button" data-package="100 карт" data-unit="2500" data-total="250000">
+    <span class="quantity">100 карт</span><span class="unit-price">2 500 ₸</span><strong>250 000 ₸</strong>
+  </button>
+</div>
+
+<div class="buttons">
+  <button class="btn order-btn" id="orderBtn" type="button" disabled>Заказать выбранный комплект в WhatsApp</button>
+</div>
+<p class="selected-text" id="selectedText" aria-live="polite">Выберите партию карточек</p>
+</section>
+
+<section><h2 class="title">Почему NFC Business</h2><div class="grid">
+<div class="box"><div class="icon">01</div><h3>Премиальный вид</h3><p class="muted">Карточка выглядит современно и подходит для презентации бизнеса.</p></div>
+<div class="box"><div class="icon">02</div><h3>Одно касание</h3><p class="muted">Клиенту не нужно вручную вводить адрес сайта или искать ваши страницы.</p></div>
+<div class="box"><div class="icon">03</div><h3>Для бизнеса</h3><p class="muted">Подходит компаниям, магазинам, кафе, салонам, мастерам и специалистам.</p></div>
+</div></section>
+
+<section id="contact"><div class="contact">
+<div><h2 class="title">Связаться со мной</h2><p class="muted">Напишите мне, чтобы оформить заказ или узнать подробности.</p></div>
+<div class="contact-card"><b>Владислав</b><a href="https://wa.me/77065093222" target="_blank">WhatsApp: +7 706 509 3222</a><a href="https://instagram.com/dobrovolskiy7182" target="_blank">Instagram: @dobrovolskiy7182</a><p class="muted">Оплата: Kaspi</p><a class="btn" href="https://wa.me/77065093222" target="_blank">Оформить заказ</a></div>
+</div></section>
+
+<footer>© 2026 NFC Business · Владислав</footer>
+</div>
+
+<script>
+(() => {
+  const rows = document.querySelectorAll('.price-row');
+  const orderButton = document.getElementById('orderBtn');
+  const selectedText = document.getElementById('selectedText');
+  if (!rows.length || !orderButton || !selectedText) return;
+
+  let selected = null;
+  const formatTenge = value => Number(value).toLocaleString('ru-RU') + ' ₸';
+
+  rows.forEach(row => {
+    row.addEventListener('click', () => {
+      rows.forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+
+      row.classList.add('active');
+      row.setAttribute('aria-pressed', 'true');
+
+      selected = {
+        package: row.dataset.package,
+        unit: row.dataset.unit,
+        total: row.dataset.total
+      };
+
+      orderButton.disabled = false;
+      selectedText.textContent = 'Выбрано: ' + selected.package +
+        ' · ' + formatTenge(selected.total) + ' всего';
+    });
+  });
+
+  orderButton.addEventListener('click', () => {
+    if (!selected) return;
+
+    const phone = '77065093222';
+    const message = [
+      'Здравствуйте! Хочу заказать NFC Business.',
+      '',
+      'Комплект: ' + selected.package,
+      'Цена за 1 карточку: ' + formatTenge(selected.unit),
+      'Итого: ' + formatTenge(selected.total),
+      '',
+      'Подскажите, как оформить заказ?'
+    ].join('\n');
+
+    const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+})();
+</script>
+
+</body>
+</html>
